@@ -1,0 +1,66 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@model DangKyHocPhan_2380601073.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow border-0">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0">ĐĂNG NHẬP</h4>
+            </div>
+
+            <div class="card-body p-4">
+                @* FORM ĐĂNG NHẬP THÔNG THƯỜNG *@
+                <form asp-action="Login" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Username" class="form-label">Tên đăng nhập</label>
+                        <input asp-for="Username" class="form-control" placeholder="Nhập username..." />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Password" class="form-label">Mật khẩu</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Nhập mật khẩu..." />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label">Ghi nhớ tôi</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-3">Đăng nhập</button>
+                </form>
+
+                <div class="text-center my-3 text-muted">hoặc</div>
+
+                @* NÚT ĐĂNG NHẬP GOOGLE *@
+                @{
+                    var schemes = await SignInManager.GetExternalAuthenticationSchemesAsync();
+                    var loginProviders = schemes.ToList();
+                    if (loginProviders.Count > 0)
+                    {
+                        <form asp-controller="Account" asp-action="ExternalLogin" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                            @foreach (var provider in loginProviders)
+                            {
+                                <button type="submit" class="btn btn-outline-danger w-100 mb-2" name="provider" value="@provider.Name" title="Đăng nhập bằng @provider.DisplayName">
+                                    <i class="bi bi-google"></i> Tiếp tục với @provider.DisplayName
+                                </button>
+                            }
+                        </form>
+                    }
+                }
+            </div>
+
+            <div class="card-footer text-center py-3">
+                <span>Chưa có tài khoản? <a asp-action="Register" class="text-decoration-none fw-bold">Đăng ký ngay</a></span>
+            </div>
+        </div>
+    </div>
+</div>

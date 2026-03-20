@@ -1,0 +1,29 @@
+﻿@model IEnumerable<DangKyHocPhan_2380601073.Models.Course>
+@{
+    ViewData["Title"] = "Tất cả học phần";
+}
+
+<h2 class="text-center my-4">DANH SÁCH HỌC PHẦN MỞ ĐĂNG KÝ</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="~/images/@item.Image" class="card-img-top" style="height:200px; object-fit:cover;" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">@item.Name</h5>
+                    <p class="card-text">
+                        <strong>Giảng viên:</strong> @item.Lecturer <br />
+                        <strong>Tín chỉ:</strong> <span class="badge bg-info text-dark">@item.Credits</span>
+                    </p>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="/enroll/register-course?courseId=@item.Id" class="btn btn-outline-success w-100">
+                        Đăng ký ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

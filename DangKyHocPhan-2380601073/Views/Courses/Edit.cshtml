@@ -1,0 +1,37 @@
+﻿@model DangKyHocPhan_2380601073.Models.Course
+
+<h2>Chỉnh sửa học phần</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group mb-3">
+        <label asp-for="Name">Tên học phần</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Ảnh hiện tại</label><br />
+        <img src="~/images/@Model.Image" width="150" class="img-thumbnail mb-2" />
+        <input type="file" name="ImageFile" class="form-control" />
+        <small class="text-muted">(Để trống nếu không muốn đổi ảnh)</small>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Credits">Số tín chỉ</label>
+        <input asp-for="Credits" type="number" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Lecturer">Giảng viên</label>
+        <input asp-for="Lecturer" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Loại học phần</label>
+        <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId"></select>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Cập nhật</button>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>

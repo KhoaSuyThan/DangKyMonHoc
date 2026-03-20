@@ -1,0 +1,35 @@
+﻿@model IEnumerable<DangKyHocPhan_2380601073.Models.Course>
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+    <h2>QUẢN LÝ HỌC PHẦN (ADMIN)</h2>
+    <a asp-action="Create" class="btn btn-primary">Thêm môn mới</a>
+</div>
+
+<table class="table table-hover mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Ảnh</th>
+            <th>Tên học phần</th>
+            <th>Tín chỉ</th>
+            <th>Giảng viên</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><img src="~/images/@item.Image" width="60" /></td>
+                <td>@item.Name</td>
+                <td>@item.Credits</td>
+                <td>@item.Lecturer</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id"
+                       class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Bạn có chắc muốn xóa môn này?')">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,82 @@
+﻿@model IEnumerable<DangKyHocPhan_2380601073.Models.Course>
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center fw-bold mb-4 text-primary">DANH SÁCH HỌC PHẦN MỞ ĐĂNG KÝ</h2>
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8 col-lg-6">
+            <form asp-controller="Home" asp-action="Index" method="get">
+                <div class="input-group shadow-sm">
+                    <input type="text" name="searchString" class="form-control"
+                           placeholder="Tìm kiếm môn học..."
+                           value="@ViewData["CurrentFilter"]" />
+                    <button class="btn btn-primary px-4" type="submit">Tìm</button>
+                    @if (!string.IsNullOrEmpty(ViewData["CurrentFilter"] as string))
+                    {
+                        <a asp-action="Index" class="btn btn-outline-secondary">Xóa</a>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="course-grid">
+        @foreach (var item in Model)
+        {
+            <div class="course-card">
+                <img src="~/images/@item.Image" class="course-card-img" alt="@item.Name">
+
+                <div class="course-card-body">
+                    <h5 class="fw-bold text-dark mb-2">@item.Name</h5>
+                    <p class="text-muted mb-3">
+                        <strong>GV:</strong> @item.Lecturer <br />
+                        <strong>Tín chỉ:</strong> <span class="badge bg-info text-dark">@item.Credits</span>
+                    </p>
+
+                    <div class="mt-auto">
+                        @if (User.Identity.IsAuthenticated && User.IsInRole("ADMIN"))
+                        {
+                            @* NẾU LÀ ADMIN: Khóa nút hoặc hiện nút Sửa *@
+                            <button class="btn btn-secondary w-100 shadow-sm" disabled>
+                                <i class="bi bi-lock-fill"></i> Quyền Admin (Không được đăng ký)
+                            </button>
+
+                            @* Hoặc bạn có thể hiện nút dẫn thẳng tới trang Sửa cho tiện *@
+                            <a asp-controller="Courses" asp-action="Edit" asp-route-id="@item.Id"
+                               class="btn btn-warning w-100 mt-2 shadow-sm">
+                                <i class="bi bi-pencil-square"></i> Chỉnh sửa môn này
+                            </a>
+                        }
+                        else
+                        {
+                            @* NẾU LÀ SINH VIÊN (Hoặc chưa đăng nhập): Hiện nút Đăng ký *@
+                            <a href="/enroll/register-course?courseId=@item.Id"
+                               class="btn btn-success w-100 btn-enroll shadow-sm">
+                                Đăng ký ngay
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav class="mt-5">
+            <ul class="pagination justify-content-center shadow-sm">
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" asp-action="Index"
+                           asp-route-page="@i"
+                           asp-route-searchString="@ViewData["CurrentFilter"]">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>
